@@ -1,0 +1,18 @@
+# Description of the main system modules
+
+The main modules of our system are as follows:
+
+- **General configuration**: Its main purpose is to configure all the sensors, GPIO I/O ports, and peripherals such as ADC, PWM, and timers.  
+- **System response**: This module is responsible for managing the system's responses, such as controlling the speed of the fan and the motor that drives the mechanism for the automatic door closure. Its function is to act immediately to mitigate unfavorable environmental conditions or prevent more severe consequences.  
+- **Alarm and notification**: The alarm and notification system includes the monitored battery level, which is indicated by varying the brightness of an LED, a fire alarm, and a display that allows the measured temperature to be checked. Its main function is to ensure the proper functioning of critical factors that help detect critical situations in the system.  
+- **Main**: Manages the handlers and the connection between the other system modules.
+
+In the system, the modules interact interdependently to ensure proper operation and efficient response to environmental conditions. The **general configuration** module is essential as it handles the initial setup of all sensors, GPIO I/O ports, and peripherals such as the ADC, PWM, and timers. Once these peripherals are configured, the system can collect environmental data (such as temperature, motion detection, fire presence, among others) and control devices (like motors or PWM signals) with precision. The ADC converts the analog signals from the sensors into digital values for processing, while the timers and PWM ensure precise control over output devices like the fan and door motor.
+
+The **system response** module interacts closely with the configuration module as it uses sensor data to adjust parameters in real-time. For instance, when the temperature sensor detects a high temperature, the system responds by activating the fan or adjusting the motor speed to close the door, utilizing the pre-configured timers and PWM. This module must operate quickly to prevent severe consequences, and its interaction with the other modules ensures that the response is immediate and appropriate.
+
+Meanwhile, the **alarm and notification** module plays a crucial role in continuous system monitoring. It consists of several functions that interact to provide an effective alert system in critical situations. The battery level monitors the energy status, while the fire alarm detects dangerous conditions. This module integrates with the system response module, as the activation of alarms or notifications could trigger an immediate response, such as adjusting ventilation or closing the door.
+
+Finally, the **main** module manages communication between the modules and system controllers. It acts as an intermediary, coordinating the execution of tasks between different components and ensuring proper data and response management. This module also handles interruptions and handlers, allowing the system to respond efficiently to events like temperature changes or alarm triggers, while maintaining the data flow to the remote center and user interface.
+
+Together, the interaction between these modules creates a dynamic system capable of autonomously responding to environmental conditions, maintaining continuous monitoring, and providing necessary alerts to ensure the system operates effectively and securely.
